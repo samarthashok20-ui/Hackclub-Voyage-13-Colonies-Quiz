@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title> 13 Colonies Quiz </title>
+    <link rel="stylesheet" href="styling.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>The 13 Colonies Map Quiz</h1>
+        <p>Enter the name of each colony and click "Check Answers" to see your score!</p>
+    </header>
+
+    <main class="quiz-container">
+        <div class="map-container">
+            <img src="map.jpg" alt="Blank Map of the 13 Colonies">
+
+            <span id="pin-new-hampshire" class="map-pin" data-colony="new-hampshire">13</span>
+            <span id="pin-massachusetts" class="map-pin" data-colony="massachusetts">12</span>
+            <span id="pin-rhode-island" class="map-pin" data-colony="rhode-island">11</span>
+            <span id="pin-connecticut" class="map-pin" data-colony="connecticut">10</span>
+            <span id="pin-new-york" class="map-pin" data-colony="new-york">9</span>
+            <span id="pin-pennsylvania" class="map-pin" data-colony="pennsylvania">8</span>
+            <span id="pin-new-jersey" class="map-pin" data-colony="new-jersey">7</span>
+            <span id="pin-delaware" class="map-pin" data-colony="delaware">6</span>
+            <span id="pin-maryland" class="map-pin" data-colony="maryland">5</span>
+            <span id="pin-virginia" class="map-pin" data-colony="virginia">4</span>
+            <span id="pin-north-carolina" class="map-pin" data-colony="north-carolina">2</span>
+            <span id="pin-south-carolina" class="map-pin" data-colony="south-carolina">3</span>
+            <span id="pin-georgia" class="map-pin" data-colony="georgia">1</span>
+        </div>
+            
+        <div class="linear-inputs">
+            <div class="input-row" data-colony="georgia">
+                <span>1.</span>
+                <input type="text" placeholder="Colonies...">
+                <span class="status-icon"></span>
+            </div>
+            <div class="input-row" data-colony="north-carolina">
+                <span>2.</span>
+                <input type="text" placeholder="Colonies...">
+                <span class="status-icon"></span>
+            </div>
+            <div class="input-row" data-colony="south-carolina">
+                <span>3.</span>
+                <input type="text" placeholder="Colonies...">
+                <span class="status-icon"></span>
+            </div>
+            <div class="input-row" data-colony="virginia">
+                <span>4.</span>
+                <input type="text" placeholder="Colonies...">
+                <span class="status-icon"></span>
+            </div>
+            <div class="input-row" data-colony="maryland">
+                <span>5.</span>
+                <input type="text" placeholder="Colonies...">
+                <span class="status-icon"></span>
+            </div>
+            <div class="input-row" data-colony="delaware">
+                <span>6.</span>
+                <input type="text" placeholder="Colonies...">
+                <span class="status-icon"></span>
+            </div>
+            <div class="input-row" data-colony="new-jersey">
+                <span>7.</span>
+                <input type="text" placeholder="Colonies...">
+                <span class="status-icon"></span>
+            </div>
+            <div class="input-row" data-colony="pennsylvania">
+                <span>8.</span>
+                <input type="text" placeholder="Colonies...">
+                <span class="status-icon"></span>
+            </div>
+            <div class="input-row" data-colony="new-york">
+                <span>9.</span>
+                <input type="text" placeholder="Colonies...">
+                <span class="status-icon"></span>
+            </div>
+            <div class="input-row" data-colony="connecticut">
+                <span>10.</span>
+                <input type="text" placeholder="Colonies...">
+                <span class="status-icon"></span>
+            </div>
+            <div class="input-row" data-colony="rhode-island">
+                <span>11.</span>
+                <input type="text" placeholder="Colonies...">
+                <span class="status-icon"></span>
+            </div>
+            <div class="input-row" data-colony="massachusetts">
+                <span>12.</span>
+                <input type="text" placeholder="Colonies...">
+                <span class="status-icon"></span>
+            </div>
+            <div class="input-row" data-colony="new-hampshire">
+                <span>13.</span>
+                <input type="text" placeholder="Colonies...">
+                <span class="status-icon"></span>
+            </div>
+        </div>
+
+        <button id="check-answers-btn">Check Answers</button>
+        <button id="reset-btn">Reset Quiz</button>
+
+        <div class=" results">
+            <h2>Your Score:</h2>
+            <p id="score-display"> 0 / 13</p> 
+            <p id = "grade-display"></p>
+        </div>
+    </main>
+
+    <script src="functions.js"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,136 @@
+body {
+    font-family: sans-serif;
+    background-color: aquamarine;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    padding: 20px;
+    max-width: 100%;
+}
+
+.quiz-container {
+    background: #1d4ed8;
+    color: white;
+    padding: 20px;
+    margin: 0;
+    border-radius: 10px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    max-width: 900px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.map-container {
+    position: relative;
+    display: inline-block;
+    margin: 0 auto 20px auto;
+}
+
+.map-container img {
+    width: 500px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.map-pin {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: #111827;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    font-size: 11px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+}
+
+.linear-inputs {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.input-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.input-row span:first-child {
+    width: 24px;
+    text-align: right;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.input-row input {
+    width: 150px;
+    padding: 4px 6px;
+    border: 1px solid #ffffff;
+    border-radius: 3px;
+    font-size: 13px;
+    background-color: bisque;
+    color: #111111;
+}
+
+
+.status-icon {
+    display: inline-block;
+    width: 14px;
+    margin-left: 2px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.status-icon.correct::before{
+    content: "✔";
+    color: green;
+}
+
+.status-icon.incorrect::before {
+    content: "✖";
+    color: red;
+}
+
+#pin-new-hampshire  { top: 11%; left: 79%; }
+#pin-massachusetts  { top: 18%; left: 76%; }
+#pin-rhode-island   { top: 22%;   left: 83%; }
+#pin-connecticut    { top: 24%;   left: 73%; }
+#pin-new-york       { top: 18%; left: 56%; }
+#pin-pennsylvania   { top: 34%; left: 43%; }
+#pin-new-jersey     { top: 32%;   left: 69%; }
+#pin-delaware       { top: 43%;   left: 66.5%; }
+#pin-maryland       { top: 38.5%; left: 55%; }
+#pin-virginia       { top: 51%; left: 42%; }
+#pin-north-carolina { top: 64%; left: 41%; }
+#pin-south-carolina { top: 76%; left: 34%; }
+#pin-georgia        { top: 89%; left: 24%; }
+
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    margin: 10px;
+}
+
+#check-answers-btn {
+    background-color: green;
+    color: white;
+}
+
+#reset-btn {
+    background-color: red;
+    color: white;
+}
