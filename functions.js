@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-
+//Main list of colonies
     const colonies = {
         'georgia': 'Georgia',
         'south-carolina': 'South Carolina', 
@@ -17,12 +17,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     };
 
+    //Define Variables:
     const checkBtn = document.getElementById('check-answers-btn');
     const resetBtn = document.getElementById('reset-btn');
     const scoreDisplay = document.getElementById('score-display');
     const gradeDisplay = document.getElementById('grade-display');
     const allInputs = document.querySelectorAll('.input-row input');
 
+
+    //Defines a on event function
     function checkAnswer() {
         let correctCount = 0
         allInputs.forEach(input => {
@@ -34,6 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             statusIcon.classList.remove('correct', 'incorrect');
 
+            //Checks if the user answer is equivalent to the set correct answer
             if (userAnswer == correctAnswer) {
                 correctCount += 1;
                 statusIcon.classList.add('correct');
@@ -47,8 +51,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const totalQuestions = Object.keys(colonies).length;
         scoreDisplay.textContent = correctCount + "/" + totalQuestions;
-
+        
+        //Percent Formula
         const percentage = (correctCount/totalQuestions) * 100;
+
+        //Conditional that checks your grade and gives output
         let grade = "";
         if (percentage == 100) {
             grade = "Great Job! You Mastered the 13 colonies!"
@@ -64,6 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
         gradeDisplay.textContent = grade;
     }
 
+    //Define a on event function
     function resetQuiz() {
         allInputs.forEach(input => {
             input.value = "";
@@ -76,6 +84,7 @@ document.addEventListener('DOMContentLoaded', () => {
         gradeDisplay.textContent = "";
     }
 
+    //Function call based on onscreen events (click)
     checkBtn.addEventListener('click', checkAnswer);
     resetBtn.addEventListener('click', resetQuiz);
 
