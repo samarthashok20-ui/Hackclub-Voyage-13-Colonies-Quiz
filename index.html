@@ -29,8 +29,8 @@
             <span id="pin-delaware" class="map-pin" data-colony="delaware">6</span>
             <span id="pin-maryland" class="map-pin" data-colony="maryland">5</span>
             <span id="pin-virginia" class="map-pin" data-colony="virginia">4</span>
-            <span id="pin-north-carolina" class="map-pin" data-colony="north-carolina">2</span>
-            <span id="pin-south-carolina" class="map-pin" data-colony="south-carolina">3</span>
+            <span id="pin-north-carolina" class="map-pin" data-colony="north-carolina">3</span>
+            <span id="pin-south-carolina" class="map-pin" data-colony="south-carolina">2</span>
             <span id="pin-georgia" class="map-pin" data-colony="georgia">1</span>
         </div>
             
@@ -40,12 +40,12 @@
                 <input type="text" placeholder="Colonies...">
                 <span class="status-icon"></span>
             </div>
-            <div class="input-row" data-colony="north-carolina">
+            <div class="input-row" data-colony="south-carolina">
                 <span>2.</span>
                 <input type="text" placeholder="Colonies...">
                 <span class="status-icon"></span>
             </div>
-            <div class="input-row" data-colony="south-carolina">
+            <div class="input-row" data-colony="north-carolina">
                 <span>3.</span>
                 <input type="text" placeholder="Colonies...">
                 <span class="status-icon"></span>
@@ -104,11 +104,14 @@
 
         <button id="check-answers-btn">Check Answers</button>
         <button id="reset-btn">Reset Quiz</button>
+        <button id="show-answers-btn">Show Answers</button>
 
         <div class=" results">
             <h2>Your Score:</h2>
             <p id="score-display"> 0 / 13</p> 
             <p id = "grade-display"></p>
+            <p id="timer-display">Time: 0s</p>
+            <p id="best-time-display">Best Time: --</p>
         </div>
     </main>
 

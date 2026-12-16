@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const colonies = {
         'georgia': 'Georgia',
         'south-carolina': 'South Carolina', 
-        'north-carolina': 'North carolina', 
+        'north-carolina': 'North Carolina', 
         'virginia': "Virginia", 
         'maryland': "Maryland",
         'delaware': "Delaware",
@@ -24,11 +24,53 @@ document.addEventListener('DOMContentLoaded', () => {
     const gradeDisplay = document.getElementById('grade-display');
     const allInputs = document.querySelectorAll('.input-row input');
 
+    const timerDisplay = document.getElementById('timer-display');
+    const bestTimeDisplay = document.getElementById('best-time-display');
+    let seconds = 0;
+    let timerInterval = null;
+
+    const savedBest = localStorage.getItem('bestColoniesTime');
+    if (savedBest && bestTimeDisplay) {
+        bestTimeDisplay.textContent = "Best Time: " + savedBest;
+    }
+
+    function startTimer() {
+        if (timerInterval) return;
+        timerInterval = setInterval(() => {
+            seconds += 1;
+            if (timerDisplay) timerDisplay.textContent = "Time: " + seconds;
+        }, 1000);
+    }
+
+    allInputs.forEach(input =>{
+        const colonyKey = input.parentElement.dataset.colony;
+        const matchingPin = document.querySelector('.map-pin[data-colony="' + colonyKey + '"]');
+        input.addEventListener('focus', () =>{
+            if (matchingPin) matchingPin.classList.add("active")
+        });
+        input.addEventListener('blur', () =>{
+            if (matchingPin) matchingPin.classList.remove("active")
+        })
+
+    });
+
+    function stopTimer() {
+        clearInterval(timerInterval);
+        timerInterval = null;
+
+    }
+
+    allInputs.forEach(input => {
+        input.addEventListener('input', startTimer);
+    });
 
     //Defines a on event function
     function checkAnswer() {
         let correctCount = 0
+        const totalQuestions = Object.keys(colonies).length;
+
         allInputs.forEach(input => {
+            let correctionSpan = input.parentElement.querySelector(".correction-text");
             const parentId = input.parentElement.dataset.colony;
             const statusIcon = input.parentElement.querySelector('.status-icon');
 
@@ -42,14 +84,30 @@ document.addEventListener('DOMContentLoaded', () => {
                 correctCount += 1;
                 statusIcon.classList.add('correct');
                 input.disabled = true;
+                if (correctionSpan) correctionSpan.remove();
             }
 
             else {
                 statusIcon.classList.add('incorrect');
+                if (!correctionSpan) {
+                    correctionSpan = document.createElement("span");
+                    correctionSpan.className = 'correction-text';
+                    input.parentElement.appendChild(correctionSpan)
+                }
+            correctionSpan.textContent = colonies[parentId];
             }
         });
 
-        const totalQuestions = Object.keys(colonies).length;
+
+                    if (totalQuestions == correctCount) {
+                stopTimer();
+                const currentBest = localStorage.getItem('bestColoniesTime');
+                if (!currentBest || seconds < Number(currentBest)) {
+                    localStorage.setItem("bestColoniesTime", String(seconds));
+                    if (bestTimeDisplay) bestTimeDisplay.textContent = "Best Time: " + seconds;
+                }
+            }
+        
         scoreDisplay.textContent = correctCount + "/" + totalQuestions;
         
         //Percent Formula
@@ -74,6 +132,10 @@ document.addEventListener('DOMContentLoaded', () => {
     //Define a on event function
     function resetQuiz() {
         allInputs.forEach(input => {
+            const correctionSpan = input.parentElement.querySelector('.correction-text');
+            if (correctionSpan) {
+                correctionSpan.remove();
+            }
             input.value = "";
             input.disabled = false;
             const statusIcon = input.parentElement.querySelector('.status-icon');
@@ -82,6 +144,30 @@ document.addEventListener('DOMContentLoaded', () => {
 
         scoreDisplay.textContent = "0 / 13";
         gradeDisplay.textContent = "";
+
+        stopTimer();
+        seconds = 0
+        if (timerDisplay) timerDisplay.textContent = "Time: 0s" 
+    }
+
+
+    const showAnswersBtn = document.getElementById('show-answers-btn');
+
+    if (showAnswersBtn) {
+        showAnswersBtn.addEventListener("click", () => {
+            stopTimer();
+            allInputs.forEach(input => {
+                const parentId = input.parentElement.dataset.colony;
+                let correctionSpan = input.parentElement.querySelector('.correction-text');
+                if (!correctionSpan) {
+                    correctionSpan = document.createElement('span');
+                    correctionSpan.className = 'correction-text';
+                    input.parentElement.appendChild(correctionSpan);
+                }
+                correctionSpan.textContent = colonies[parentId];
+                input.disabled = true;
+            });
+        });
     }
 
     //Function call based on onscreen events (click)

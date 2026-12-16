@@ -52,6 +52,15 @@ body {
     user-select: none;
 }
 
+.map-pin.active {
+    background-color: #facc15;
+    color: #111827;
+    border-color: #111827;
+    transform: translate(-50%,-50%) scale(1.2);
+    z-index: 10;
+
+}
+
 .linear-inputs {
     display: flex;
     flex-direction: column;
@@ -101,6 +110,14 @@ body {
     content: "✖";
     color: red;
 }
+
+.correction-text {
+    color: #fde047;
+    font-size: 12px;
+    font-weight: bold;
+    margin-left: 6px;
+}
+
 
 #pin-new-hampshire  { top: 11%; left: 79%; }
 #pin-massachusetts  { top: 18%; left: 76%; }
