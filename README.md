@@ -1,5 +1,8 @@
 # The 13 Colonies Map Quiz
 
+<img width="710" height="644" alt="image" src="https://github.com/user-attachments/assets/34d7d1fa-d01f-4938-9e33-45038e096869" />
+
+
 An interactive 13 Colonies geography quiz built with HTML, CSS, and JavaScript. Players type the names of all 13 colonies while numbered pins highlight on the map, track their completion time, save their best time locally, and check or reveal answers.
 
 ## Features
@@ -20,6 +23,10 @@ An interactive 13 Colonies geography quiz built with HTML, CSS, and JavaScript. 
 1. Clone or download the repository (`Hackclub-Voyage-13-Colonies-Quiz`).
 2. Keep `index.html`, `styling.css`, `functions.js`, and `map.jpg` in the same folder.
 3. Open `index.html` in your web browser.
+
+## AI Use
+
+1. I used AI in order to figure out which coordinate point percentages I had to place my pins on the map in order to line up.
 
 ## How to run on browser
 
